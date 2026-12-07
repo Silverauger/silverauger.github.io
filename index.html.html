@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Birthday Date — Just for You</title>
+<style>
+:root{--wine:#30070f;--wine2:#4b101d;--wine3:#681c2c;--gold:#d9b66f;--pale:#f6e9ce;--muted:#d8c29d;--ink:#35131a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px;display:grid;place-items:center;background:
+radial-gradient(ellipse at 50% 0%,#702538 0,#3b0b17 42%,#1d050b 100%);color:var(--pale);font-family:Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.shell{width:min(100%,510px);position:relative;padding:0 0 12px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:0 5px 13px;color:#e6c983;font:9px Arial,sans-serif;letter-spacing:3px}
+.brand span:last-child{font-size:17px;letter-spacing:0}
+.frame{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(224,190,119,.8);border-radius:17px;background:linear-gradient(145deg,rgba(99,25,42,.97),rgba(38,5,13,.98) 70%);box-shadow:0 22px 65px #100207a6,inset 0 0 0 5px rgba(218,181,105,.07),inset 0 0 45px #18030a}
+.frame:before{content:"";position:absolute;inset:8px;border:1px solid rgba(222,186,115,.25);border-radius:11px;pointer-events:none;z-index:-1}
+.screen{display:none;position:relative;min-height:600px;padding:35px 28px 29px;text-align:center;animation:arrive .42s ease both}
+.screen.active{display:block}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.disco{position:absolute;width:145px;height:145px;border-radius:50%;top:-76px;right:-52px;opacity:.92;background:
+radial-gradient(circle at 32% 25%,#fff5d4 0 2%,#d9bc78 3% 5%,transparent 6%),
+repeating-linear-gradient(0deg,transparent 0 10px,rgba(255,244,207,.5) 11px,transparent 13px),
+repeating-linear-gradient(90deg,#9e793e 0 8px,#f2d99a 9px 11px,#7e592c 12px 16px);
+box-shadow:inset -15px -12px 23px #210710,inset 9px 7px 20px #fff0c4,0 10px 35px #100207}
+.disco:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8d9 0 3%,transparent 35%,#20060e99 82%)}
+.disco.left{width:104px;height:104px;top:auto;bottom:-58px;right:auto;left:-45px;opacity:.55}
+.star{position:absolute;color:#e8c778;text-shadow:0 0 12px #e9bd58;font-size:18px}
+.s1{top:22%;left:8%}.s2{top:43%;right:8%;font-size:12px}.s3{bottom:17%;right:13%;font-size:15px}
+.kicker{font:9px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e5c987}
+h1,h2{font-weight:400;margin:0}
+.script{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic}
+.hero{font-size:clamp(39px,9vw,57px);line-height:1.02;color:#fff0d0;text-shadow:0 3px 15px #170309}
+.sub{font-size:13px;line-height:1.9;color:#e8d5b4}
+.gold-rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:21px 0}
+.gold-rule:before,.gold-rule:after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold))}
+.gold-rule:after{transform:rotate(180deg)}
+.seal{width:84px;height:84px;margin:23px auto 18px;border-radius:50%;display:grid;place-items:center;color:#f6dfac;font-size:34px;background:radial-gradient(circle at 35% 28%,#a84c54,#651a2a 55%,#310912 100%);border:2px solid #d7b66f;box-shadow:0 0 0 5px #d6b46b20,0 9px 24px #160309}
+.paper{background:linear-gradient(145deg,#fbf0d9,#e9d4ad);color:var(--ink);border:1px solid #e4c98c;border-radius:9px;padding:16px;box-shadow:0 8px 22px #16030955}
+.paper .kicker{color:#8c5c37}
+.btn{width:100%;border:1px solid #f0d38d;border-radius:4px;padding:14px 16px;background:linear-gradient(135deg,#f0d99f,#c49a50);color:#3b1518;font:10px Arial,sans-serif;letter-spacing:2px;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px #16030955;transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:#f4dfb5;border-color:#cda960;box-shadow:none}
+input,select{width:100%;padding:13px 12px;border:1px solid #c6a66b;border-radius:4px;background:#fff8e9;color:#3d1820;font:14px Arial,sans-serif;outline:none}
+label{display:block;text-align:left;margin:17px 0 7px;color:#e9cb89;font:9px Arial,sans-serif;letter-spacing:2px}
+.choice-grid{display:grid;gap:10px}
+.choice-grid.two{grid-template-columns:1fr 1fr}
+.choice-grid.three{grid-template-columns:repeat(3,1fr)}
+.choice{padding:15px 10px;background:linear-gradient(145deg,#fff4df,#e8d2a9);border:1px solid #d8b56d;border-radius:7px;color:#421922;text-align:center;cursor:pointer;min-height:112px;font-family:Georgia,serif;transition:.2s}
+.choice:hover{transform:translateY(-2px)}
+.choice.selected{outline:3px solid #e7c77e;outline-offset:2px;background:#f5e2b9}
+.choice .emoji{display:block;font-size:30px;margin-bottom:9px}
+.choice b{font-size:13px}
+.choice small{display:block;font:10px/1.5 Arial,sans-serif;color:#795d4d;margin-top:6px}
+.note{margin:17px 0 0;padding:11px;border:1px dashed #cda960;border-radius:5px;color:#f5dfb4;font:italic 15px Georgia,serif}
+.error{min-height:17px;color:#ffb6a9;font:11px Arial,sans-serif;margin-top:10px}
+.progress{display:flex;gap:5px;justify-content:center;margin:0 0 24px}
+.progress i{width:19px;height:3px;border-radius:3px;background:#70404a}.progress i.on{background:#e4c27a}
+
+.date-card{position:relative;text-align:left;margin:22px auto 18px;padding:20px 19px 18px;max-width:560px;background:linear-gradient(145deg,#f8e8c8,#e8cb91);color:#4a1c25;border:1px solid #d5b56f;border-radius:9px;box-shadow:0 8px 22px #0005;overflow:hidden}
+.date-card:before{content:"";position:absolute;inset:7px;border:1px solid #b58d4c;border-radius:5px;pointer-events:none}
+.date-card-kicker{text-align:center;font:700 9px Arial,sans-serif;letter-spacing:3px;margin:2px 0 12px;color:#80502e}
+.date-card-title{text-align:center;font:italic 27px Georgia,serif;margin:0 0 15px;color:#4a1c25}
+.date-card-date{text-align:center;font:24px Georgia,serif;margin:0 0 4px}
+.date-card-time{text-align:center;font:12px Arial,sans-serif;letter-spacing:2px;margin:0 0 17px}
+.date-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;border-top:1px solid #c5a36a;padding-top:14px}
+.date-card-item span{display:block;font:700 8px Arial,sans-serif;letter-spacing:1.5px;color:#80502e;margin-bottom:4px}
+.date-card-item b{display:block;font:14px Arial,sans-serif;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.date-card-foot{text-align:center;font:italic 14px Georgia,serif;margin:17px 0 0;color:#70402f}
+@media(max-width:420px){.date-card{padding:17px 14px}.date-card-title{font-size:23px}.date-card-grid{gap:10px}.date-card-item b{font-size:12px}}
+
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0}
+.countdown div{background:#f7e8c9;color:#451a22;border:1px solid #d5b56f;border-radius:5px;padding:12px 3px}
+.countdown b{display:block;font:26px Georgia,serif}.countdown small{font:8px Arial,sans-serif;letter-spacing:1px}
+.date-card{background:#f6e9ce;color:#431a21;text-align:left;border-radius:7px;padding:16px;border:1px solid #d7b875;font:12px/2 Arial,sans-serif}
+.date-card .kicker{color:#92653d;margin-bottom:8px}
+.footer{text-align:center;color:#d5b978;font:9px Arial,sans-serif;letter-spacing:2px;padding:13px}
+.calendar-wrap{position:relative;margin-top:10px}
+.date-display{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:#fff8e9;border:1px solid #c6a66b;border-radius:5px;color:#3d1820;font:14px Arial,sans-serif;text-align:left;cursor:pointer}
+.date-display .cal-icon{font-size:18px}
+.calendar-panel{display:none;margin-top:9px;background:#f4f4f4;color:#222;border:1px solid #c9c9c9;border-radius:10px;overflow:hidden;box-shadow:0 9px 24px #17050a55;text-align:left}
+.calendar-panel.open{display:block}
+.calendar-top{padding:14px 16px;border-bottom:1px solid #ddd;font:14px Arial,sans-serif;color:#333;background:#fafafa}
+.calendar-month{display:flex;align-items:center;justify-content:space-between;padding:17px 16px 12px;font: bold 17px Arial,sans-serif}
+.calendar-month .month-mark{color:#8a8a8a;font-size:16px;letter-spacing:13px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:5px 10px 14px}
+.calendar-grid span,.calendar-grid button{height:42px;display:grid;place-items:center;font:14px Arial,sans-serif;border:0;border-radius:50%}
+.calendar-grid .weekday{font-weight:bold;color:#555;height:35px}
+.calendar-grid button{background:transparent;color:#222;cursor:pointer}
+.calendar-grid button:disabled{color:#aaa;cursor:default}
+.calendar-grid button.allowed{font-weight:bold;color:#54232b;background:#f0dfbd;border:1px solid #d1ad68}
+.calendar-grid button.allowed:hover{background:#e7c77e}
+.calendar-grid button.chosen{background:#0868bd;color:white;border:0}
+.calendar-foot{border-top:1px solid #ddd;padding:10px 14px;font:11px Arial,sans-serif;color:#666;background:#fafafa}
+@media(max-width:390px){.calendar-grid span,.calendar-grid button{height:38px;font-size:13px}}
+
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:50;background:rgba(15,2,7,.78);padding:18px;align-items:center;justify-content:center}
+.modal-backdrop.open{display:flex}
+.modal-card{width:min(100%,390px);background:linear-gradient(145deg,#fbf0d9,#ead3a7);color:#35131a;border:2px solid #d9b66f;border-radius:10px;padding:23px;box-shadow:0 20px 60px #090106}
+.modal-card h3{font:italic 28px "Brush Script MT","Segoe Script",cursive;margin:0 0 8px}
+.modal-card p{font:12px/1.6 Arial,sans-serif;color:#745347}
+.modal-card label{color:#815b3b}
+.modal-card input{width:100%;padding:13px;border:1px solid #c6a66b;border-radius:4px;background:#fffaf0;color:#35131a;font:14px Arial,sans-serif}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
+.modal-actions button{flex:1}
+
+@media(max-width:390px){.screen{padding:31px 19px 24px;min-height:570px}.choice{padding:12px 6px}.choice b{font-size:12px}.disco{width:118px;height:118px;right:-55px}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}.btn,.choice{transition:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <div class="brand" style="justify-content:flex-end"><span>✦  28 / 12  ✦</span></div>
+ <div class="frame">
+  <div class="disco"></div><div class="disco left"></div>
+  <span class="star s1">✧</span><span class="star s2">✦</span><span class="star s3">✧</span>
+  <section class="screen active" data-screen="0">
+   <div class="kicker">A SPECIAL DELIVERY · JUST FOR YOU</div>
+   <div class="seal">♥</div>
+   <h1 class="script hero">You are invited...</h1>
+   <div class="gold-rule">✦</div>
+   <p class="sub">A little birthday surprise awaits.<br>But first, you'll need the secret password.</p>
+   <div class="paper" style="max-width:290px;margin:23px auto 0">
+    <div class="kicker">THE SECRET CODE</div>
+    <input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="· · · ·" style="text-align:center;letter-spacing:9px;margin-top:12px">
+   </div>
+   <button class="btn" id="unlock" style="margin-top:18px;max-width:290px">UNLOCK YOUR INVITATION ♥</button>
+   <p class="error" id="error" aria-live="polite"></p>
+  </section>
+  <section class="screen" data-screen="1">
+   <div class="kicker">A NOTE FROM YOUR GIRL</div><div class="seal">❦</div>
+   <h2 class="script hero" style="font-size:clamp(35px,8vw,49px)">For my favourite person...</h2>
+   <div class="gold-rule">♥</div>
+   <h3 class="script" style="font-size:clamp(21px,5vw,28px);font-weight:400;color:#f5dca9;margin:18px 0 12px">To the most handsome and loving man I've ever met,</h3>
+   <p class="sub">It's your birthday, and this time, you get to call the shots! Choose how you'd like to celebrate your special day with me. I'll take care of the rest.</p>
+   <div class="gold-rule">✦</div><p class="script" style="font-size:25px;color:#f5dca9">With love, your favourite girl.</p>
+   <button class="btn" data-next="2">LET'S PLAN OUR DATE →</button>
+  </section>
+  <section class="screen" data-screen="2">
+   <div class="progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+   <div class="kicker">01 — PICK A DATE</div><div style="font-size:39px;margin:14px">✧ 🗓 ✧</div>
+   <h2 class="script hero" style="font-size:43px">When shall we celebrate?</h2>
+   <p class="sub">Choose the date and time for our little date.</p>
+   <div class="paper" style="margin-top:20px">
+    <div class="kicker">YOUR CHOSEN DATE</div>
+    <input type="hidden" id="date">
+    <div class="calendar-wrap">
+     <button type="button" class="date-display" id="date-open" aria-expanded="false" aria-controls="calendar-panel">
+      <span id="date-label">Choose a date</span><span class="cal-icon">▦</span>
+     </button>
+     <div class="calendar-panel" id="calendar-panel">
+      <div class="calendar-top" id="calendar-selected">Select your date</div>
+      <div class="calendar-month"><span>December, 2026</span><span class="month-mark">⌃ ⌄</span></div>
+      <div class="calendar-grid" id="calendar-grid">
+       <span class="weekday">Su</span><span class="weekday">Mo</span><span class="weekday">Tu</span><span class="weekday">We</span><span class="weekday">Th</span><span class="weekday">Fr</span><span class="weekday">Sa</span>
+      </div>
+      <div class="calendar-foot">Please choose one of the highlighted dates.</div>
+     </div>
+    </div>
+    <label for="time" style="color:#865c39">AND WHAT TIME?</label><select id="time"><option value="">Choose a time</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select>
+   </div>
+   <p class="error" id="dateerror"></p><button class="btn" data-next="3">NEXT →</button>
+  </section>
+  <section class="screen" data-screen="3">
+   <div class="progress"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+   <div class="kicker">02 — SET THE MOOD</div><div style="font-size:40px;margin:15px">🪩</div>
+   <h2 class="script hero">What kind of evening?</h2><p class="sub">Pick your birthday vibe.</p>
+   <div class="choice-grid two" style="margin-top:23px">
+    <button class="choice" data-group="evening" data-value="A quiet formal dinner"><span class="emoji">🕯️</span><b>A quiet formal dinner</b><small>Good food, soft music & just us.</small></button>
+    <button class="choice" data-group="evening" data-value="A fun party night"><span class="emoji">🪩</span><b>A fun party night</b><small>Music, dancing & celebrations!</small></button>
+   </div><p class="note" id="eveningnote">Decisions, decisions...</p><button class="btn" data-next="4">NEXT →</button>
+  </section>
+  <section class="screen" data-screen="4">
+   <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+   <div class="kicker">03 — SOMETHING TO SIP</div><div style="font-size:40px;margin:15px">✧ 🥂 ✧</div>
+   <h2 class="script hero">What's your poison?</h2><p class="sub">Pick your birthday drink.</p>
+   <div class="choice-grid three" style="margin-top:24px">
+    <button class="choice" data-group="drink" data-value="Whisky"><span class="emoji">🥃</span><b>Whisky</b></button>
+    <button class="choice" data-group="drink" data-value="Vodka"><span class="emoji">🍸</span><b>Vodka</b></button>
+    <button class="choice" data-group="drink" data-value="Wine"><span class="emoji">🍷</span><b>Wine</b></button>
+   </div><p class="note" id="drinknote">I'll keep your choice in mind.</p><button class="btn" data-next="5">NEXT →</button>
+  </section>
+  <section class="screen" data-screen="5">
+   <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+   <div class="kicker">04 — THE DRESS CODE</div><div style="font-size:39px;margin:14px">♛</div>
+   <h2 class="script hero">What are you wearing?</h2><p class="sub">Make sure you look birthday-ready.</p>
+   <div class="choice-grid" style="margin-top:23px">
+    <button class="choice" data-group="attire" data-value="Smart casuals"><span class="emoji">🤵🏻</span><b>Smart casuals</b><small>Looking effortlessly handsome.</small></button>
+    <button class="choice" data-group="attire" data-value="Basic shirt and jeans"><span class="emoji">👕</span><b>Basic shirt and jeans</b><small>Keeping things casual.</small></button>
+   </div><p class="note">You better choose smart casuals! 😉</p><p class="small" id="attirenote"></p><button class="btn" data-next="6">NEXT →</button>
+  </section>
+  <section class="screen" data-screen="6">
+   <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+   <div class="kicker">05 — THE PLUS ONE QUESTION</div><div class="seal">♡</div>
+   <h2 class="script hero">One last question...</h2>
+   <p class="sub" style="font-size:15px;margin:18px 0">Would you want anyone else to join, apart from your lovely girlfriend?</p>
+   <div class="choice-grid two">
+    <button class="choice" data-group="company" data-value="Yes, let's have company"><span class="emoji">🥳</span><b>YES!</b></button>
+    <button class="choice" data-group="company" data-value="No, just us"><span class="emoji">❤️</span><b>NO, just us!</b></button>
+   </div><p class="note" id="companynote">Think carefully, handsome. 😉</p><button class="btn" data-next="7">REVEAL MY INVITATION ♥</button>
+  </section>
+  <section class="screen" data-screen="7">
+   <div class="kicker">YOUR BIRTHDAY DATE IS SET</div><div class="seal">🥂</div>
+   <h2 class="script hero">It's a date, handsome!</h2><p class="sub">The countdown to our little celebration begins...</p>
+   <div class="countdown"><div><b id="days">--</b><small>DAYS</small></div><div><b id="hours">--</b><small>HOURS</small></div><div><b id="mins">--</b><small>MINS</small></div><div><b id="secs">--</b><small>SECS</small></div></div>
+   <div class="date-card" id="date-card">
+    <div class="date-card-kicker">A LITTLE DATE TO REMEMBER</div>
+    <h3 class="date-card-title">Our Birthday Date</h3>
+    <p class="date-card-date" id="card-date">Your chosen date</p>
+    <p class="date-card-time" id="card-time">YOUR CHOSEN TIME</p>
+    <div class="date-card-grid">
+     <div class="date-card-item"><span>THE PLAN</span><b id="card-plan">—</b></div>
+     <div class="date-card-item"><span>YOUR DRINK</span><b id="card-drink">—</b></div>
+     <div class="date-card-item"><span>THE DRESS CODE</span><b id="card-attire">—</b></div>
+     <div class="date-card-item"><span>THE COMPANY</span><b id="card-company">—</b></div>
+     <div class="date-card-item" id="card-guests-wrap" style="grid-column:1/-1;display:none"><span>GUEST LIST</span><b id="card-guests">—</b></div>
+    </div>
+    <p class="date-card-foot">Made with love, just for you ♥</p>
+   </div>
+   <h2 class="script" style="font-size:32px;color:#f5dca9;margin-top:18px">See you there, handsome!</h2>
+   <button class="btn ghost" id="restart">REPLAY OUR INVITATION ↺</button>
+  </section>
+ </div>
+ <div class="footer">MADE WITH LOVE · A DATE TO REMEMBER</div>
+
+<div class="modal-backdrop" id="guest-modal" role="dialog" aria-modal="true" aria-labelledby="guest-modal-title">
+ <div class="modal-card">
+  <div class="kicker">A FEW MORE SEATS AT THE TABLE?</div>
+  <h3 id="guest-modal-title">Who shall we invite?</h3>
+  <p>Lovely! Tell me the names of everyone you'd like to join us. You can separate multiple names with commas.</p>
+  <label for="guest-names">THE GUEST LIST</label>
+  <input id="guest-names" type="text" placeholder="e.g. Alex, Sam, Rahul">
+  <p id="guest-error" style="color:#9b2638;min-height:15px"></p>
+  <div class="modal-actions">
+   <button class="btn ghost" type="button" id="guest-cancel" style="color:#54232b;border-color:#9d7950">GO BACK</button>
+   <button class="btn" type="button" id="guest-save">SAVE NAMES ♥</button>
+  </div>
+ </div>
+</div>
+
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),state={};let timer=null;
+function show(n){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.dataset.screen===String(n)));window.scrollTo({top:0,behavior:'smooth'});}
+function unlockInvitation(){
+ const entered=$('pass').value.replace(/\\s/g,'');
+ if(entered==='2812'){ $('error').textContent='';show(1); }
+ else{$('error').textContent='Not quite, birthday boy. Try again ♥';$('pass').value='';}
+}
+$('unlock').addEventListener('click',unlockInvitation);
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlockInvitation();}});
+const allowedDates=new Set(['2026-12-11','2026-12-12','2026-12-17','2026-12-18','2026-12-19']);
+const calendarGrid=$('calendar-grid');
+for(let blank=0;blank<2;blank++){
+ const spacer=document.createElement('span');spacer.textContent='';calendarGrid.appendChild(spacer);
+}
+for(let day=1;day<=31;day++){
+ const dateValue='2026-12-'+String(day).padStart(2,'0');
+ const weekday=(new Date(2026,11,day)).getDay();
+ const cell=document.createElement('button');
+ cell.type='button';cell.textContent=String(day);
+ cell.className=allowedDates.has(dateValue)?'allowed':'';
+ cell.setAttribute('aria-label','December '+day+', 2026');
+ cell.addEventListener('click',()=>{
+  if(!allowedDates.has(dateValue)){
+   window.alert('Be wise on choosing the dates, choose only the weekends');
+   return;
+  }
+  $('date').value=dateValue;
+  const chosenDate=new Date(2026,11,day);
+  const formatted=chosenDate.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('date-label').textContent=formatted;
+  $('calendar-selected').textContent=formatted;
+  calendarGrid.querySelectorAll('button').forEach(b=>b.classList.toggle('chosen',b===cell));
+  $('calendar-panel').classList.remove('open');
+  $('date-open').setAttribute('aria-expanded','false');
+  $('dateerror').textContent='';
+ });
+ calendarGrid.appendChild(cell);
+}
+$('date-open').addEventListener('click',()=>{
+ const opened=$('calendar-panel').classList.toggle('open');
+ $('date-open').setAttribute('aria-expanded',String(opened));
+});
+
+const notes={
+evening:()=>state.evening==='A quiet formal dinner'?'A romantic dinner? Someone has excellent taste. 🕯️':'Party night it is! Hope you can keep up with me. 🪩',
+drink:()=>"Noted! I'll keep your favourite in mind. 🥂",
+attire:()=>state.attire==='Smart casuals'?"That's my handsome man! I knew you'd choose wisely. 😉":"Really? I'm going to pretend I didn't see that answer. 😂",
+company:()=>state.company==='No, just us'?'Correct answer. I was hoping you would say that. ♥':"Inviting guests to our date? Very brave! I'll allow it. 😂"
+};
+const noteIds={evening:'eveningnote',drink:'drinknote',attire:'attirenote',company:'companynote'};
+document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{
+const g=b.dataset.group;state[g]=b.dataset.value;
+document.querySelectorAll('[data-group="'+g+'"]').forEach(x=>x.classList.toggle('selected',x===b));
+$(noteIds[g]).textContent=notes[g]();
+if(g==='company'){
+ if(state.company.startsWith('Yes')){
+  $('guest-modal').classList.add('open');
+  $('guest-error').textContent='';
+  $('guest-names').value=state.guestNames||'';
+  setTimeout(()=>$('guest-names').focus(),50);
+ }else{
+  state.guestNames='';
+  $('guest-modal').classList.remove('open');
+ }
+}
+}));
+$('guest-cancel').addEventListener('click',()=>{
+ $('guest-modal').classList.remove('open');
+});
+$('guest-save').addEventListener('click',()=>{
+ const names=$('guest-names').value.trim();
+ if(!names){$('guest-error').textContent='Please enter at least one name, or go back and choose NO.';return;}
+ state.guestNames=names;
+ $('guest-modal').classList.remove('open');
+ $('companynote').textContent='Lovely! I’ll make room for: '+names+' ♥';
+});
+$('guest-names').addEventListener('keydown',e=>{if(e.key==='Enter')$('guest-save').click();});
+
+function finish(){
+const parts=$('time').value.match(/(\d+):(\d+) (AM|PM)/);let h=+parts[1];if(parts[3]==='PM'&&h!==12)h+=12;if(parts[3]==='AM'&&h===12)h=0;
+const target=new Date($('date').value+'T00:00:00');target.setHours(h,+parts[2],0,0);
+// Fill the keepsake date card with all of his choices.
+$('card-date').textContent=$('date-label').textContent;
+$('card-time').textContent=$('time').value;
+$('card-plan').textContent=state.evening||'—';
+$('card-drink').textContent=state.drink||'—';
+$('card-attire').textContent=state.attire||'—';
+$('card-company').textContent=state.company==='No, just us'?'Just the two of us':'With friends';
+if(state.company&&state.company.startsWith('Yes')&&state.guestNames){
+ $('card-guests').textContent=state.guestNames;
+ $('card-guests-wrap').style.display='block';
+}else{
+ $('card-guests').textContent='';
+ $('card-guests-wrap').style.display='none';
+}
+if(timer)clearInterval(timer);
+function tick(){let diff=target.getTime()-Date.now();if(diff<=0){['days','hours','mins','secs'].forEach(k=>$(k).textContent='00');clearInterval(timer);return}
+let days=Math.floor(diff/86400000);diff%=86400000;let hours=Math.floor(diff/3600000);diff%=3600000;let mins=Math.floor(diff/60000);let secs=Math.floor(diff%60000/1000);
+$('days').textContent=String(days).padStart(2,'0');$('hours').textContent=String(hours).padStart(2,'0');$('mins').textContent=String(mins).padStart(2,'0');$('secs').textContent=String(secs).padStart(2,'0');}
+tick();timer=setInterval(tick,1000);
+}
+function advance(n){
+if(n===3){if(!$('date').value||!$('time').value){$('dateerror').textContent='Please select both a date and time first.';show(2);return;}
+if(!allowedDates.has($('date').value)){window.alert('Be wise on choosing the dates, choose only the weekends');$('date').value='';show(2);return;}
+$('dateerror').textContent='';}
+const required={4:'evening',5:'drink',6:'attire',7:'company'};
+if(required[n]&&!state[required[n]]){alert('Make your choice first, birthday boy!');return;}
+if(n===7&&state.company&&state.company.startsWith('Yes')&&!state.guestNames){
+ $('guest-modal').classList.add('open');
+ $('guest-error').textContent='Please add the names of your guests first.';
+ return;
+}
+if(n===7){
+ try{finish();show(7);}
+ catch(err){console.error('Could not start the birthday countdown:',err);alert('Something went wrong starting the countdown. Please check your date and time and try again.');}
+ return;
+}
+show(n);
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>advance(+b.dataset.next)));
+$('restart').addEventListener('click',()=>{
+if(timer)clearInterval(timer);Object.keys(state).forEach(k=>delete state[k]);
+document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));
+$('pass').value='';$('date').value='';$('date-label').textContent='Choose a date';$('calendar-selected').textContent='Select your date';$('calendar-panel').classList.remove('open');$('date-open').setAttribute('aria-expanded','false');calendarGrid.querySelectorAll('button').forEach(b=>b.classList.remove('chosen'));$('time').value='';
+$('guest-names').value='';$('guest-modal').classList.remove('open');
+Object.values(noteIds).forEach(id=>$(id).textContent='');show(0);
+});
+})();
+</script>
+</body></html>
